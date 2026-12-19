@@ -47,7 +47,7 @@
           <span class="eyebrow-pill">AGENCIA REGISTRADA DIRCETUR ICA · EL CHACO, PARACAS</span>
           <h1>Descubre Paracas y las Islas Ballestas con Alpha Travel</h1>
           <p class="hero-subtitle">
-            "Un full day de aventura, naturaleza y paisajes inolvidables". Salidas diarias desde El Chaco, embarcaciones modernas con sombra y atención personalizada.
+            "Un full day de aventura, naturaleza y paisajes inolvidables". Salidas diarias cada 30 minutos (8:00 AM a 10:00 AM) desde El Chaco, embarcaciones modernas con sombra y atención personalizada.
           </p>
 
           <!-- Buscador rápido flotante -->
@@ -80,12 +80,12 @@
         <div class="container trust-grid">
           <div class="trust-item"><strong>Registrada en DIRCETUR Ica</strong><span>Agencia de viajes autorizada</span></div>
           <div class="trust-item"><strong>Salidas cada 30 min</strong><span>Islas Ballestas: 8:00 AM a 10:00 AM</span></div>
-          <div class="trust-item"><strong>Embarcación con sombra</strong><span>Doble motor · 40 pasajeros</span></div>
+          <div class="trust-item"><strong>Embarcación con sombra</strong><span>Doble motor · 40 pasajeros · Chalecos</span></div>
           <div class="trust-item"><strong>Pagos seguros con Izipay</strong><span>Tarjetas, Yape y Plin (simulación)</span></div>
         </div>
       </div>
 
-      <!-- Tours más reservados -->
+      <!-- Tours más reservados (precargado en HTML) -->
       <section class="section">
         <div class="container">
           <div class="section-head">
@@ -95,7 +95,40 @@
             </div>
             <button class="btn btn-outline" data-route="tours">Ver catálogo completo &rarr;</button>
           </div>
-          <div class="cards-grid" id="homeToursGrid"></div>
+          <div class="cards-grid" id="homeToursGrid">
+            <article class="tour-card">
+              <div class="tour-media">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="Islas Ballestas" />
+                <span class="tour-badge">Más popular</span>
+              </div>
+              <div class="tour-body">
+                <div class="tour-meta"><span>PARACAS</span><span>1h 45m - 2h</span></div>
+                <h3>Islas Ballestas</h3>
+                <p>Embarcación moderna con sombra (cap. 40 pers.), piloto y guía calificados, chaleco salvavidas obligatorio. Punto de encuentro: oficina central, 20 min antes.</p>
+                <div class="tour-price">Desde <strong>S/ 25.00</strong> <small>+ S/ 16 adultos / S/ 8 niños (muelle + SERNANP)</small></div>
+                <div class="tour-actions">
+                  <button class="btn btn-outline btn-sm" data-route="detalle" data-tour-id="islas-ballestas">Ver itinerario</button>
+                  <button class="btn btn-primary btn-sm" onclick="addAndBook('islas-ballestas')">Reservar</button>
+                </div>
+              </div>
+            </article>
+            <article class="tour-card">
+              <div class="tour-media">
+                <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=900&q=80" alt="Full Day Paracas" />
+                <span class="tour-badge">Full Day Estrella</span>
+              </div>
+              <div class="tour-body">
+                <div class="tour-meta"><span>PARACAS</span><span>07:30 AM - 07:30 PM</span></div>
+                <h3>Full Day Paracas + Oasis Costa Rica</h3>
+                <p>Islas Ballestas + Reserva Nacional de Paracas (La Catedral, Supay, Istmo, Playa Roja, La Mina y Lagunillas) + Oasis Costa Rica y Dunas de California.</p>
+                <div class="tour-price">Tarifa: <strong>Consultar</strong></div>
+                <div class="tour-actions">
+                  <button class="btn btn-outline btn-sm" data-route="detalle" data-tour-id="full-day-paracas">Ver itinerario</button>
+                  <button class="btn btn-primary btn-sm" onclick="addAndBook('full-day-paracas')">Reservar</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -185,7 +218,7 @@
             </article>
             <article class="review-card">
               <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <p>"Nos explicaron desde el inicio el costo del impuesto de muelle y SERNANP. La embarcación tiene sombra y el guía conoce cada detalle de la zona."</p>
+              <p>"Nos explicaron desde el inicio el costo del impuesto de muelle y SERNANP (S/ 16 adultos / S/ 8 niños). La embarcación tiene sombra y el guía conoce cada detalle."</p>
               <div class="reviewer"><strong>Diego M.</strong><span>Islas Ballestas</span></div>
             </article>
             <article class="review-card">
@@ -217,10 +250,28 @@
             <button class="pill" data-filter="ica">Ica / Huacachina</button>
             <button class="pill" data-filter="cultura">Cultural</button>
           </div>
-          <span class="results-count" id="toursCount">0 tours disponibles</span>
+          <span class="results-count" id="toursCount">7 tours disponibles</span>
         </div>
 
-        <div class="cards-grid" id="catalogToursGrid"></div>
+        <div class="cards-grid" id="catalogToursGrid">
+          <!-- Contenido de respaldo visible incluso sin JS; app.js lo reemplaza con los 7 tours -->
+          <article class="tour-card">
+            <div class="tour-media">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="Islas Ballestas" />
+              <span class="tour-badge">Más popular</span>
+            </div>
+            <div class="tour-body">
+              <div class="tour-meta"><span>PARACAS</span><span>1h 45m - 2h</span></div>
+              <h3>Islas Ballestas</h3>
+              <p>Salidas cada 30 min (8:00 AM - 10:00 AM). Punto de encuentro: oficina central, 20 min antes. Incluye piloto y guía, embarcación con sombra y chaleco salvavidas.</p>
+              <div class="tour-price">Desde <strong>S/ 25.00</strong> <small>+ S/ 16 adultos / S/ 8 niños (muelle + SERNANP)</small></div>
+              <div class="tour-actions">
+                <button class="btn btn-outline btn-sm" data-route="detalle" data-tour-id="islas-ballestas">Ver itinerario</button>
+                <button class="btn btn-primary btn-sm" onclick="addAndBook('islas-ballestas')">Reservar</button>
+              </div>
+            </div>
+          </article>
+        </div>
 
         <div class="cta-banner">
           <div>
@@ -369,13 +420,15 @@
                 <h3>Resumen de reserva</h3>
                 <span class="badge-pen">PEN</span>
               </div>
-              <div id="bookingSummaryList" class="summary-items"></div>
-              <div class="summary-totals">
-                <div class="total-row"><span>Subtotal tours referencial</span><strong id="sumSubtotal">S/ 0.00</strong></div>
-                <div class="total-row"><span>Imp. muelle / SERNANP (Islas)</span><strong id="sumTaxes">S/ 0.00</strong></div>
-                <div class="total-row grand"><span>Total estimado</span><strong id="sumTotal">S/ 0.00</strong></div>
+              <div id="bookingSummaryList" class="summary-items">
+                <div class="summary-item-row"><span>Islas Ballestas (2 ad.)</span><strong>S/ 50.00</strong></div>
               </div>
-              <p class="small-note">* Los impuestos obligatorios en muelle/SERNANP se pagan directamente antes de abordar.</p>
+              <div class="summary-totals">
+                <div class="total-row"><span>Subtotal tours referencial</span><strong id="sumSubtotal">S/ 50.00</strong></div>
+                <div class="total-row"><span>Imp. muelle / SERNANP (Islas)</span><strong id="sumTaxes">S/ 32.00</strong></div>
+                <div class="total-row grand"><span>Total estimado</span><strong id="sumTotal">S/ 82.00</strong></div>
+              </div>
+              <p class="small-note">* Los impuestos obligatorios en muelle/SERNANP (S/ 16 adultos / S/ 8 niños) se pagan directamente antes de abordar.</p>
               <button class="btn btn-whatsapp btn-block" id="btnConfirmBooking">Enviar prerreserva por WhatsApp &rarr;</button>
             </div>
           </aside>
@@ -393,7 +446,6 @@
         </div>
       </div>
 
-      <!-- Banner de cifras -->
       <div class="stats-banner">
         <div class="container stats-grid">
           <div class="stat-item"><strong>2022</strong><span>Operando en El Chaco</span></div>
