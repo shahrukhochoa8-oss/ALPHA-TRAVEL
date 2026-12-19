@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha Travel Paracas | Tours en Islas Ballestas, Reserva Nacional y Full Day</title>
+  <meta name="description" content="Agencia de viajes y turismo en El Chaco, Paracas. Tours a Islas Ballestas, Reserva Nacional de Paracas, Full Day Oasis Costa Rica, Mini Buggys, Huacachina y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" data-route="inicio">
+        <img src="logo.png" alt="Logo Alpha Travel Paracas" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <span class="brand-badge fallback-badge" style="display:none;">AT</span>
+        <span class="brand-text">ALPHA <strong>TRAVEL</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio" class="nav-link active" data-route="inicio">Inicio</a>
+        <a href="#tours" class="nav-link" data-route="tours">Tours</a>
+        <a href="#reserva" class="nav-link" data-route="reserva">Arma tu viaje</a>
+        <a href="#nosotros" class="nav-link" data-route="nosotros">Nosotros</a>
+        <a href="#blog" class="nav-link" data-route="blog">Blog</a>
+        <a href="#contacto" class="nav-link" data-route="contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" data-route="reserva">Reservar &rarr;</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ==================== VISTA: INICIO ==================== -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <span class="eyebrow-pill">AGENCIA REGISTRADA DIRCETUR ICA · EL CHACO, PARACAS</span>
+          <h1>Descubre Paracas y las Islas Ballestas con Alpha Travel</h1>
+          <p class="hero-subtitle">
+            "Un full day de aventura, naturaleza y paisajes inolvidables". Salidas diarias desde El Chaco, embarcaciones modernas con sombra y atención personalizada.
+          </p>
+
+          <!-- Buscador rápido flotante -->
+          <form class="search-bar" id="quickSearchForm">
+            <div class="search-field">
+              <label for="searchDest">¿A dónde quieres ir?</label>
+              <input type="text" id="searchDest" placeholder="Full Day, Islas Ballestas, Reserva..." />
+            </div>
+            <div class="search-field">
+              <label for="searchType">Tipo de experiencia</label>
+              <select id="searchType">
+                <option value="todos">Todas las experiencias</option>
+                <option value="fauna">Fauna marina</option>
+                <option value="naturaleza">Naturaleza / Full Day</option>
+                <option value="aventura">Aventura</option>
+                <option value="cultura">Cultural</option>
+              </select>
+            </div>
+            <div class="search-field">
+              <label for="searchDate">Fecha estimada</label>
+              <input type="date" id="searchDate" />
+            </div>
+            <button type="submit" class="btn btn-primary">Buscar Tours</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Barra de confianza -->
+      <div class="trust-strip">
+        <div class="container trust-grid">
+          <div class="trust-item"><strong>DIRCETUR Ica · RUC 10702685392</strong><span>Agencia de viajes registrada</span></div>
+          <div class="trust-item"><strong>Salidas cada 30 min</strong><span>Islas Ballestas: 8:00 AM a 10:00 AM</span></div>
+          <div class="trust-item"><strong>Embarcación con sombra</strong><span>Doble motor · 40 pasajeros</span></div>
+          <div class="trust-item"><strong>Pagos seguros con Izipay</strong><span>Tarjetas, Yape y Plin (simulación)</span></div>
+        </div>
+      </div>
+
+      <!-- Tours más reservados -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker">EXPLORA PARACAS</span>
+              <h2>Tours más reservados</h2>
+            </div>
+            <button class="btn btn-outline" data-route="tours">Ver catálogo completo &rarr;</button>
+          </div>
+          <div class="cards-grid" id="homeToursGrid"></div>
+        </div>
+      </section>
+
+      <!-- Encuentra tu tipo de experiencia -->
+      <section class="section bg-light">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker">VIAJA A TU MANERA</span>
+              <h2>Encuentra tu tipo de experiencia</h2>
+            </div>
+          </div>
+          <div class="exp-grid">
+            <div class="exp-card" data-route="tours">
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80" alt="Aventura en Paracas" />
+              <div class="exp-info">
+                <h3>Aventura</h3>
+                <span>Buggys, cuatrimotos y dunas</span>
+              </div>
+            </div>
+            <div class="exp-card" data-route="tours">
+              <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80" alt="Familia y niños" />
+              <div class="exp-info">
+                <h3>Familia y Niños</h3>
+                <span>Islas Ballestas y bahía</span>
+              </div>
+            </div>
+            <div class="exp-card" data-route="tours">
+              <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=700&q=80" alt="Cultura e Historia" />
+              <div class="exp-info">
+                <h3>Cultura e Historia</h3>
+                <span>Tambo Colorado y El Candelabro</span>
+              </div>
+            </div>
+            <div class="exp-card" data-route="reserva">
+              <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=700&q=80" alt="Parejas y Privado" />
+              <div class="exp-info">
+                <h3>Parejas / Privado</h3>
+                <span>Atardeceres y rutas a medida</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Por qué viajar con Alpha Travel -->
+      <section class="split-section">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1200&q=80" alt="Desierto y costa de Paracas" />
+        </div>
+        <div class="split-content">
+          <span class="kicker gold">NUESTRA FILOSOFÍA</span>
+          <h2>Por qué viajar con Alpha Travel</h2>
+          <p class="muted-light">
+            Fundada el 21 de noviembre de 2022 en Paracas. Conectamos a los viajeros con la cultura, la historia y la naturaleza mediante un servicio personalizado y sostenible.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong>Conexión auténtica</strong>
+              <span>Guías locales que comparten la riqueza natural y las tradiciones de la comunidad.</span>
+            </li>
+            <li>
+              <strong>Experiencias personalizadas</strong>
+              <span>Cada viaje se diseña pensando en los intereses y el presupuesto de cada cliente.</span>
+            </li>
+            <li>
+              <strong>Turismo sostenible y seguro</strong>
+              <span>Permiso de Capitanía de Puerto de Pisco, chaleco salvavidas obligatorio en cada asiento, SOAT y botiquín.</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" data-route="nosotros">Conoce nuestra historia &rarr;</button>
+        </div>
+      </section>
+
+      <!-- Reseñas -->
+      <section class="section bg-light">
+        <div class="container">
+          <div class="section-head center">
+            <span class="kicker">EXPERIENCIAS REALES</span>
+            <h2>Lo que cuentan los viajeros</h2>
+          </div>
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"El Full Day Paracas es completísimo. Ver los lobos marinos en la mañana, Playa Roja y La Mina al mediodía, y terminar en las dunas del Oasis Costa Rica fue inolvidable."</p>
+              <div class="reviewer"><strong>Mariana R.</strong><span>Full Day Paracas</span></div>
+            </article>
+            <article class="review-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"Nos explicaron desde el inicio el costo del impuesto de muelle y SERNANP. La embarcación tiene sombra y el guía conoce cada detalle de la zona."</p>
+              <div class="reviewer"><strong>Diego M.</strong><span>Islas Ballestas</span></div>
+            </article>
+            <article class="review-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"Las dunas en mini buggy al atardecer son increíbles. Coordinamos todo muy rápido y nos esperaron puntuales en El Chaco."</p>
+              <div class="reviewer"><strong>Valeria C.</strong><span>Mini Buggys & Huacachina</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VISTA: CATÁLOGO DE TOURS ==================== -->
+    <section id="view-tours" class="view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow-pill">CATÁLOGO COMPLETO</span>
+          <h1>Tours y Experiencias en Paracas e Ica</h1>
+          <p>Filtra por destino o tipo de aventura y reserva directo con nuestro equipo local.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="filters-bar">
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-filter="todos">Todos</button>
+            <button class="pill" data-filter="paracas">Paracas</button>
+            <button class="pill" data-filter="aventura">Aventura</button>
+            <button class="pill" data-filter="ica">Ica / Huacachina</button>
+            <button class="pill" data-filter="cultura">Cultural</button>
+          </div>
+          <span class="results-count" id="toursCount">0 tours disponibles</span>
+        </div>
+
+        <div class="cards-grid" id="catalogToursGrid"></div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>¿No encuentras la combinación que buscas?</h3>
+            <p>Arma un itinerario personalizado combinando 2 o más tours o solicita transporte privado para grupos.</p>
+          </div>
+          <button class="btn btn-primary" data-route="reserva">Armar itinerario personalizado &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: DETALLE DE TOUR ==================== -->
+    <section id="view-detalle" class="view">
+      <div class="container section">
+        <button class="back-link" data-route="tours">&larr; Volver al catálogo de tours</button>
+        <div id="tourDetailContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: ARMA TU ITINERARIO / RESERVA ==================== -->
+    <section id="view-reserva" class="view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow-pill">ITINERARIO PERSONALIZADO</span>
+          <h1>Planea tu viaje a Paracas</h1>
+          <p>Selecciona tus tours, completa tus datos y realiza tu pago simulado con Izipay o prerreserva por WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="booking-layout">
+          <div class="booking-main">
+            <div class="panel">
+              <h3><span class="step-num">01</span> Selecciona tus tours</h3>
+              <div class="tour-checklist" id="bookingChecklist"></div>
+              <div class="form-row three">
+                <div class="field">
+                  <label for="bookDate">Fecha de salida</label>
+                  <input type="date" id="bookDate" />
+                </div>
+                <div class="field">
+                  <label for="bookAdults">Adultos</label>
+                  <input type="number" id="bookAdults" min="1" max="45" value="2" />
+                </div>
+                <div class="field">
+                  <label for="bookKids">Niños (5-16 años)</label>
+                  <input type="number" id="bookKids" min="0" max="40" value="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3><span class="step-num">02</span> Datos obligatorios del pasajero</h3>
+              <div class="form-row two">
+                <div class="field">
+                  <label for="bookName">Nombres y apellidos *</label>
+                  <input type="text" id="bookName" placeholder="Ej. Carlos Pérez" required />
+                </div>
+                <div class="field">
+                  <label for="bookDni">Documento de identidad (DNI / Pasaporte) *</label>
+                  <input type="text" id="bookDni" placeholder="Ej. 71234567" required />
+                </div>
+              </div>
+              <div class="form-row two">
+                <div class="field">
+                  <label for="bookPhone">WhatsApp / Teléfono *</label>
+                  <input type="tel" id="bookPhone" placeholder="+51 999 999 999" required />
+                </div>
+                <div class="field">
+                  <label for="bookPickup">Lugar de recogida</label>
+                  <select id="bookPickup">
+                    <option value="Oficina central El Chaco">Oficina central (Alberto Tataje Mz D-6)</option>
+                    <option value="Hotel en Paracas / El Chaco">Hotel en Paracas / El Chaco</option>
+                    <option value="Embarcadero La Marina Turística">Embarcadero La Marina Turística</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bookNotes">Notas adicionales (opcional)</label>
+                <textarea id="bookNotes" rows="2" placeholder="Nombre de hotel, grupo docente, idioma especial, etc."></textarea>
+              </div>
+            </div>
+
+            <!-- Pasarela de pago simulada: Izipay -->
+            <div class="panel">
+              <h3><span class="step-num">03</span> Método de pago</h3>
+              <p class="small-lead">Procesamiento seguro mediante <strong>Izipay</strong> (modo simulación / demostración, no se realizará ningún cargo real ni se exponen cuentas bancarias).</p>
+
+              <div class="izipay-box">
+                <div class="izipay-head">
+                  <span class="izipay-brand">izipay</span>
+                  <span class="demo-badge">Entorno de prueba</span>
+                </div>
+
+                <div class="pay-options">
+                  <label class="pay-opt">
+                    <input type="radio" name="payMethod" value="Izipay - Tarjeta" checked />
+                    <div>
+                      <strong>Tarjeta de crédito o débito</strong>
+                      <small>Visa, Mastercard, American Express, Diners</small>
+                    </div>
+                  </label>
+                  <label class="pay-opt">
+                    <input type="radio" name="payMethod" value="Izipay - Yape / Plin" />
+                    <div>
+                      <strong>Yape / Plin (vía Izipay QR)</strong>
+                      <small>Se generará un código QR seguro de demostración</small>
+                    </div>
+                  </label>
+                  <label class="pay-opt">
+                    <input type="radio" name="payMethod" value="Prerreserva WhatsApp" />
+                    <div>
+                      <strong>Prerreserva y coordinación por WhatsApp</strong>
+                      <small>Sin pago en línea ahora</small>
+                    </div>
+                  </label>
+                </div>
+
+                <button type="button" class="btn btn-izipay btn-block" id="btnSimulateIzipay">
+                  Simular pago con Izipay &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Políticas de cancelación -->
+            <div class="panel">
+              <details class="policy-details">
+                <summary>Ver políticas de cancelación, cambios y condiciones generales +</summary>
+                <div class="policy-body">
+                  <ul>
+                    <li><strong>Más de 72 horas antes:</strong> reembolso del 90% (se descuenta 10%).</li>
+                    <li><strong>Entre 72 y 24 horas antes:</strong> reembolso del 70% (se descuenta 30%).</li>
+                    <li><strong>Menos de 24 horas / El día del tour / No Show:</strong> no hay reembolso ni cambios de fecha o pasajero.</li>
+                    <li><strong>Fuerza mayor:</strong> ante clima adverso, cierre de puerto o huelgas, se modifica el orden de excursiones, se reemplaza por Reserva Nacional (si no hay ingreso a Islas Ballestas) o se reembolsa el 100% en caso extremo.</li>
+                    <li><strong>Condiciones:</strong> asientos por orden de llegada, todos los pasajeros deben portar su documento de identidad vigente.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <aside class="booking-sidebar">
+            <div class="summary-card">
+              <div class="summary-head">
+                <h3>Resumen de reserva</h3>
+                <span class="badge-pen">PEN</span>
+              </div>
+              <div id="bookingSummaryList" class="summary-items"></div>
+              <div class="summary-totals">
+                <div class="total-row"><span>Subtotal tours referencial</span><strong id="sumSubtotal">S/ 0.00</strong></div>
+                <div class="total-row"><span>Imp. muelle / SERNANP (Islas)</span><strong id="sumTaxes">S/ 0.00</strong></div>
+                <div class="total-row grand"><span>Total estimado</span><strong id="sumTotal">S/ 0.00</strong></div>
+              </div>
+              <p class="small-note">* Los impuestos obligatorios en muelle/SERNANP se pagan directamente antes de abordar.</p>
+              <button class="btn btn-whatsapp btn-block" id="btnConfirmBooking">Enviar prerreserva por WhatsApp &rarr;</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: NOSOTROS ==================== -->
+    <section id="view-nosotros" class="view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow-pill">DESDE EL 21 DE NOVIEMBRE DE 2022 · DIRCETUR ICA</span>
+          <h1>Sobre Alpha Travel</h1>
+          <p>Turismo auténtico, seguro y sostenible en Paracas e Ica.</p>
+        </div>
+      </div>
+
+      <!-- Banner de cifras -->
+      <div class="stats-banner">
+        <div class="container stats-grid">
+          <div class="stat-item"><strong>2022</strong><span>Operando en El Chaco desde nov.</span></div>
+          <div class="stat-item"><strong>7+</strong><span>Rutas y Full Days en catálogo</span></div>
+          <div class="stat-item"><strong>40</strong><span>Capacidad por embarcación</span></div>
+          <div class="stat-item"><strong>1 a 1</strong><span>Atención personalizada local</span></div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="about-intro">
+          <h2>Nuestra historia</h2>
+          <p>
+            La historia de Alpha Travel comenzó en la búsqueda de una experiencia de viaje auténtica, con la fundación de la empresa el <strong>21 de noviembre de 2022</strong>. Impulsados por una pasión por compartir la riqueza cultural de Paracas y todo el Perú, nos propusimos ofrecer viajes personalizados que conectaran a las personas con la naturaleza y las comunidades locales, superando las experiencias turísticas convencionales.
+          </p>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-card">
+            <span class="kicker">MISIÓN</span>
+            <h3>Experiencias memorables y seguras</h3>
+            <p>Ofrecer experiencias turísticas memorables y de alta calidad en Paracas, conectando a nuestros clientes con la impresionante belleza natural y la riqueza cultural de la bahía y la Reserva Nacional. Nos comprometemos a brindar un servicio personalizado, seguro y sostenible, superando las expectativas de cada viajero.</p>
+          </article>
+          <article class="mv-card">
+            <span class="kicker">VISIÓN</span>
+            <h3>Liderazgo y turismo responsable</h3>
+            <p>Ser la agencia de viajes líder en Paracas, reconocida a nivel nacional e internacional por nuestro compromiso con la excelencia, la innovación en nuestros servicios y la promoción del turismo responsable. Aspiramos a ser los embajadores de las maravillas de Paracas, impulsando el desarrollo sostenible de la comunidad y la conservación del ecosistema marino y desértico.</p>
+          </article>
+        </div>
+
+        <div class="team-section">
+          <span class="kicker">EQUIPO HUMANO</span>
+          <h2>Quiénes lideran Alpha Travel</h2>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="avatar">AT</div>
+              <h4>Anderson Torres Mendoza</h4>
+              <span>Gerente General · Exintegrante de la Marina de Guerra del Perú</span>
+              <small>RUC: 10702685392 · Cel: 962 373 105</small>
+            </div>
+            <div class="team-card">
+              <div class="avatar">LH</div>
+              <h4>Leydi Hachahuancca Yovera</h4>
+              <span>Administradora</span>
+              <small>Gestión de reservas y atención al cliente</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-item"><strong>Excelencia en el servicio</strong><span>Máxima calidad y atención personalizada en cada etapa del viaje.</span></div>
+          <div class="value-item"><strong>Sostenibilidad y respeto ambiental</strong><span>Protegemos el ecosistema de la Reserva Nacional de Paracas y las Islas Ballestas.</span></div>
+          <div class="value-item"><strong>Autenticidad cultural</strong><span>Guías locales que comparten la historia y tradiciones de la comunidad.</span></div>
+          <div class="value-item"><strong>Seguridad</strong><span>Altos estándares en embarcaciones, equipos y personal capacitado.</span></div>
+          <div class="value-item"><strong>Pasión por el descubrimiento</strong><span>Motivamos a conectar con la naturaleza y vivir aventuras inolvidables.</span></div>
+          <div class="value-item"><strong>Honestidad y transparencia</strong><span>Comunicación clara y veraz en nuestras políticas y precios.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: BLOG ==================== -->
+    <section id="view-blog" class="view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow-pill">CUADERNO DE VIAJE</span>
+          <h1>Blog y consejos de viaje</h1>
+          <p>Guías prácticas escritas por locales para aprovechar al máximo tu visita a Paracas.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="blog-grid">
+          <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Qué llevar a Islas Ballestas" />
+            <div class="blog-body">
+              <span class="kicker">PREPARATIVOS · 4 MIN</span>
+              <h3>Qué llevar al Full Day Paracas</h3>
+              <p>Ropa cómoda y ligera, bloqueador solar, gorra, lentes de sol, ropa de baño (opcional para Playa La Mina y el oasis), agua y documento de identidad.</p>
+            </div>
+          </article>
+          <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80" alt="Playa Roja Paracas" />
+            <div class="blog-body">
+              <span class="kicker">PARACAS · 5 MIN</span>
+              <h3>Cómo visitar Playa Roja, La Mina y Lagunillas</h3>
+              <p>Los mejores miradores de la Reserva Nacional de Paracas, vistas al Istmo y La Catedral, y recomendaciones para almorzar frente al mar.</p>
+            </div>
+          </article>
+          <article class="blog-card">
+            <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80" alt="Oasis Costa Rica y Dunas de California" />
+            <div class="blog-body">
+              <span class="kicker">AVENTURA · 5 MIN</span>
+              <h3>Oasis Costa Rica y Dunas de California</h3>
+              <p>Cómo combinar tu mañana en Islas Ballestas y la Reserva Nacional con una tarde de tubulares en el desierto.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA: CONTACTO ==================== -->
+    <section id="view-contacto" class="view">
+      <div class="page-banner">
+        <div class="container">
+          <span class="eyebrow-pill">EL CHACO · PARACAS, PERÚ</span>
+          <h1>Contacto y ubicación</h1>
+          <p>Habla directamente con nuestro equipo local o visítanos en nuestra oficina central.</p>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="contact-grid">
+          <form class="panel" id="contactForm">
+            <h3>Envíanos tu consulta</h3>
+            <div class="field">
+              <label for="cName">Nombre completo</label>
+              <input type="text" id="cName" placeholder="Tu nombre" required />
+            </div>
+            <div class="field">
+              <label for="cEmail">Correo electrónico</label>
+              <input type="email" id="cEmail" placeholder="nombre@ejemplo.com" required />
+            </div>
+            <div class="field">
+              <label for="cMsg">Mensaje</label>
+              <textarea id="cMsg" rows="4" placeholder="¿Qué tour te interesa, para qué fecha y cuántas personas viajan?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar consulta por WhatsApp &rarr;</button>
+          </form>
+
+          <div class="panel">
+            <h3>Encuéntranos en El Chaco</h3>
+            <div class="contact-info">
+              <p><strong>Dirección:</strong> Alberto Tataje Mz D - 6, El Chaco, Paracas, Ica</p>
+              <p><strong>Teléfonos / WhatsApp:</strong> <a href="tel:+51962373105">962 373 105</a> / <a href="tel:+51955889083">955 889 083</a></p>
+              <p><strong>Correo:</strong> <a href="mailto:alphatravel.reservas@gmail.com">alphatravel.reservas@gmail.com</a></p>
+              <p><strong>RUC:</strong> 10702685392 (Registrada en DIRCETUR Ica)</p>
+              <p><strong>Salidas Islas Ballestas:</strong> Cada 30 min de 8:00 AM a 10:00 AM</p>
+            </div>
+
+            <div class="social-row">
+              <a class="btn btn-outline btn-sm" href="https://maps.app.goo.gl/FSVmR3XsRSxyQjSi8?g_st=awb" target="_blank" rel="noopener">Abrir en Google Maps</a>
+              <a class="btn btn-outline btn-sm" href="https://www.instagram.com/alphatravel.paracas?igsh=ZTJxa3NhdjJiNzQ=" target="_blank" rel="noopener">Instagram</a>
+              <a class="btn btn-outline btn-sm" href="https://www.tiktok.com/@alphatravelparacas?_r=1&_t=ZS-96PwMadpMzU" target="_blank" rel="noopener">TikTok</a>
+            </div>
+
+            <a class="btn btn-whatsapp btn-block" href="https://wa.me/51962373105?text=Hola%20Alpha%20Travel%2C%20quisiera%20informaci%C3%B3n%20sobre%20sus%20tours%20en%20Paracas." target="_blank" rel="noopener">
+              Escribir por WhatsApp ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <img src="logo.png" alt="Alpha Travel" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <span class="brand-badge fallback-badge" style="display:none;">AT</span>
+          <span class="brand-text">ALPHA <strong>TRAVEL</strong></span>
+        </div>
+        <p class="footer-desc">Agencia de viajes y turismo registrada en DIRCETUR Ica. Experiencias auténticas, seguras y sostenibles desde 2022.</p>
+        <p class="footer-meta">Alberto Tataje Mz D - 6, El Chaco, Paracas · RUC 10702685392</p>
+      </div>
+      <div>
+        <h4>Enlaces rápidos</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+          <li><a href="#tours" data-route="tours">Catálogo de tours</a></li>
+          <li><a href="#reserva" data-route="reserva">Arma tu itinerario</a></li>
+          <li><a href="#nosotros" data-route="nosotros">Nosotros</a></li>
+          <li><a href="#contacto" data-route="contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reservas y redes</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+51962373105">+51 962 373 105</a></li>
+          <li><a href="tel:+51955889083">+51 955 889 083</a></li>
+          <li><a href="mailto:alphatravel.reservas@gmail.com">alphatravel.reservas@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/alphatravel.paracas?igsh=ZTJxa3NhdjJiNzQ=" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@alphatravelparacas?_r=1&_t=ZS-96PwMadpMzU" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Medios de pago</h4>
+        <p class="footer-meta">Pagos seguros vía Izipay (Tarjetas, Yape y Plin) · Efectivo en agencia</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Alpha Travel Paracas. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a class="whatsapp-fab" href="https://wa.me/51962373105?text=Hola%20Alpha%20Travel%2C%20quisiera%20reservar%20un%20tour%20en%20Paracas." target="_blank" rel="noopener" aria-label="WhatsApp">
+    WhatsApp
+  </a>
+
+  <!-- MODAL DE SIMULACIÓN IZIPAY -->
+  <div class="modal-backdrop" id="izipayModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="izipay-head" style="margin-bottom:1rem">
+        <span class="izipay-brand">izipay</span>
+        <button type="button" class="modal-close" id="closeIzipayModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="izipayModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
