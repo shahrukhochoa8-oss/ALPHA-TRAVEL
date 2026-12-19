@@ -1,4 +1,5 @@
-const WHATSAPP_NUMBER = "51962373105";
+// Reemplaza por el número comercial oficial antes de publicar
+const WHATSAPP_NUMBER = "51999999999";
 
 const TOURS = [
   {
@@ -34,7 +35,7 @@ const TOURS = [
       "Actividades fuera del programa y gastos personales"
     ],
     itinerary: [
-      { title: "07:30 AM · Punto de encuentro Paracas", desc: "Encuentro en la oficina central de Alpha Travel (Alberto Tataje Mz D - 6)." },
+      { title: "07:30 AM · Punto de encuentro Paracas", desc: "Encuentro en la oficina central de Alpha Travel, El Chaco." },
       { title: "08:00 AM · Tour Islas Ballestas", desc: "Embarque en La Marina Turística. Observación de lobos marinos, pingüinos, aves guaneras y El Candelabro (1h 45m aprox.)." },
       { title: "10:50 AM · Reserva Nacional de Paracas", desc: "Recorrido por La Catedral, Mirador Playa Supay, Mirador del Istmo, Playa Roja y Playa La Mina (tiempo para bañarse o caminar)." },
       { title: "01:30 PM aprox. · Playa Lagunillas", desc: "Última parada de la reserva frente al mar. Tiempo libre para almorzar en restaurantes locales." },
@@ -72,7 +73,7 @@ const TOURS = [
       "Propinas y gastos personales"
     ],
     itinerary: [
-      { title: "Oficina central El Chaco", desc: "Llegar por lo menos 20 minutos antes del embarque en Alberto Tataje Mz D - 6." },
+      { title: "Oficina central El Chaco", desc: "Llegar por lo menos 20 minutos antes del embarque en El Chaco, Paracas." },
       { title: "Bahía de Paracas y El Candelabro", desc: "Navegación por puerto San Martín, punta Pejerey y punta Colorada. Parada fotográfica frente a El Candelabro e Isla Blanca." },
       { title: "El Boquerón de los Perdidos", desc: "Travesía en mar abierto con vista a punta Tortuga, Isla San Gallán e Islas Chincha (según el clima)." },
       { title: "Islas Ballestas y retorno", desc: "Recorrido a velocidad mínima junto a lobos marinos y aves. Retorno a La Marina Turística (ocasionalmente se observan delfines)." }
@@ -447,10 +448,10 @@ izipayModal.addEventListener("click", (e) => {
   if (e.target === izipayModal) izipayModal.classList.remove("open");
 });
 
-// Prerreserva por WhatsApp
+// Prerreserva por WhatsApp (sin envío de DNI por texto plano)
 document.getElementById("btnConfirmBooking").addEventListener("click", () => {
   const name = document.getElementById("bookName").value.trim() || "Viajero";
-  const dni = document.getElementById("bookDni").value.trim() || "Por enviar";
+  const email = document.getElementById("bookEmail").value.trim() || "No indicado";
   const phone = document.getElementById("bookPhone").value.trim() || "No indicado";
   const date = document.getElementById("bookDate").value || "Por confirmar";
   const adults = document.getElementById("bookAdults").value;
@@ -459,7 +460,7 @@ document.getElementById("btnConfirmBooking").addEventListener("click", () => {
   const notes = document.getElementById("bookNotes").value.trim();
 
   const names = TOURS.filter(t => selectedTourIds.has(t.id)).map(t => t.title).join(", ") || "Ninguno seleccionado";
-  const msg = `Hola Alpha Travel, quiero confirmar mi prerreserva:\n\n• Nombre: ${name}\n• DNI/Pasaporte: ${dni}\n• Teléfono: ${phone}\n• Tours: ${names}\n• Fecha: ${date}\n• Pasajeros: ${adults} adultos, ${kids} niños\n• Recogida: ${pickup}${notes ? `\n• Notas: ${notes}` : ""}`;
+  const msg = `Hola Alpha Travel, quiero confirmar mi prerreserva:\n\n• Nombre: ${name}\n• Correo: ${email}\n• Teléfono: ${phone}\n• Tours: ${names}\n• Fecha: ${date}\n• Pasajeros: ${adults} adultos, ${kids} niños\n• Recogida: ${pickup}${notes ? `\n• Notas: ${notes}` : ""}`;
 
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 });
